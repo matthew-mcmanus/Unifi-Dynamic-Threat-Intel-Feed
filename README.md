@@ -24,47 +24,66 @@ This tool:
 
 4. Make a working dir inside /usr/local/sbin
 
-#sudo mkdir -p /usr/local/sbin/unifi-ipfeed
-#cd /usr/local/sbin/unifi-ipfeed
+```bash
+sudo mkdir -p /usr/local/sbin/unifi-ipfeed
+cd /usr/local/sbin/unifi-ipfeed
+```
 
 4. Install nano (I just use this because who even knows how to use Vim??)
 
-#sudo apt install nano
+```bash
+sudo apt install nano
+```
 
 5. Make a new file by copying and pasting the .sh script in this project
 
-#nano /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh
+```bash
+nano /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh
+```
 
 6. Install mongosh
 
-#curl -LO https://downloads.mongodb.com/compass/mongosh-2.2.9-linux-arm64.tgz
-#tar xzf mongosh-2.2.9-linux-arm64.tgz
-#mv mongosh-2.2.9-linux-arm64 mongosh
-#rm mongosh-2.2.9-linux-arm64.tgz
+```bash
+curl -LO https://downloads.mongodb.com/compass/mongosh-2.2.9-linux-arm64.tgz
+tar xzf mongosh-2.2.9-linux-arm64.tgz
+mv mongosh-2.2.9-linux-arm64 mongosh
+rm mongosh-2.2.9-linux-arm64.tgz
+```
 
 7. Log into the MongoDB to find the ID of the IP group we made earlier
 
-#mongosh/bin/mongosh "mongodb://127.0.0.1:27117/ace"
+```bash
+mongosh/bin/mongosh "mongodb://127.0.0.1:27117/ace"
+```
 
 8. Run the following and find the ObjectID of the list (Should be the one that contains the example IP of 1.2.3.4):
 
-#db.firewallgroup.find().limit(20).pretty()
-#exit
+```bash
+db.firewallgroup.find().limit(20).pretty()
+exit
+```
 
 9. Now go back and add the Object ID to the script file and save
 
-#nano /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh
+```bash
+nano /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh
+```
 
 10. Add the script as a cron job that runs every 1Hr
 
-#sudo crontab -e
-#0 * * * * /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh >> /usr/local/sbin/unifi-ipfeed/unifi-ipfeed.log 2>&1
+```bash
+sudo crontab -e
+0 * * * * /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh >> /usr/local/sbin/unifi-ipfeed/unifi-ipfeed.log 2>&1
+```
 
 11. Execute for the first time (Might take a min to run, check the UI after to see if that IP group got updated):
 
-#sudo chmod +x /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh
-#./unifi-ipfeed-update.sh
+```bash
+sudo chmod +x /usr/local/sbin/unifi-ipfeed/unifi-ipfeed-update.sh
+./unifi-ipfeed-update.sh
+```
 
 12. Make firewall rules in the UI now based on these dynamic threat feeds!
 
 All done!! (Note on the script that we use FireHOL as the feed URL, and I just use their Level1 but feel free to change)
+
